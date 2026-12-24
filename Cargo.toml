@@ -6,6 +6,8 @@ version = "0.0.0"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT"
+# The split carries .github/workflows/close-prs.yml (governance/README.md); it is not part of the package.
+exclude = [".github/"]
 publish = false
 description = "Local Whisper for laravel-rust's AI SDK: a per-call transcription helper over the Rust language package."
 
