@@ -103,8 +103,8 @@ pub struct PendingTranscription {
 }
 
 impl PendingTranscription {
-    /// A model ID of the registry, or a path to a ggml file. Not set: the language package's
-    /// default model.
+    /// A model ID of the registry, or a path to a ggml file. Not set: the helper's
+    /// [`default_model`](Whisper::default_model), then the registry's default.
     pub fn model(mut self, model: impl Into<String>) -> Self {
         self.model = Some(model.into());
         self
