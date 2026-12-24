@@ -1,0 +1,29 @@
+[package]
+name = "sussurrante-whisper-laravel-rust"
+# Provisional name (the maintainer chooses it in #69). The provider's own 0.x version: it follows
+# `laravel-rust`, which has no 1.0 and no documented extension point (ADR 0012).
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+publish = false
+description = "Local Whisper for laravel-rust's AI SDK: a per-call transcription helper over the Rust language package."
+
+# Its own workspace: the framework's ~380 crates and its Rust 1.99 floor stay out of the monorepo's
+# workspace, its lockfile and the language package's MSRV job.
+[workspace]
+
+[dependencies]
+sussurrante-whisper = { path = "../rust", default-features = false }
+laravel-rust = { version = "0.5.0", default-features = false, features = ["ai"] }
+base64 = "0.22"
+futures-util = "0.3"
+
+[features]
+# `Whisper::language_package().models().download(..)`: the language package's downloader (a
+# synchronous client on rustls). Off by default: the framework brings its own HTTP stack.
+download = ["sussurrante-whisper/download"]
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+serde_json = "1"
