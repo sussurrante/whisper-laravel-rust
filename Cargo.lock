@@ -3053,7 +3053,7 @@ dependencies = [
 
 [[package]]
 name = "sussurrante-whisper-core"
-version = "0.0.0"
+version = "1.0.0"
 dependencies = [
  "libc",
  "rubato",
@@ -3077,7 +3077,7 @@ dependencies = [
 
 [[package]]
 name = "sussurrante-whisper-sys"
-version = "0.0.0"
+version = "1.0.0"
 dependencies = [
  "cc",
  "cmake",
