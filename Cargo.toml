@@ -1,22 +1,25 @@
 [package]
 name = "sussurrante-whisper-laravel-rust"
-# Provisional name (the maintainer chooses it in #69). The provider's own 0.x version: it follows
+# The provider's own 0.x version: it follows
 # `laravel-rust`, which has no 1.0 and no documented extension point (ADR 0012).
-version = "0.0.0"
+version = "0.1.0"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT"
 # The split carries .github/workflows/close-prs.yml (governance/README.md); it is not part of the package.
-exclude = [".github/"]
-publish = false
+exclude = [".github/", "tests/", "AGENTS.md"]
 description = "Local Whisper for laravel-rust's AI SDK: a per-call transcription helper over the Rust language package."
+repository = "https://github.com/sussurrante/whisper"
+readme = "README.md"
+keywords = ["whisper", "speech-to-text", "transcription", "laravel-rust", "ai"]
+categories = ["multimedia::audio"]
 
 # Its own workspace: the framework's ~380 crates and its Rust 1.99 floor stay out of the monorepo's
 # workspace, its lockfile and the language package's MSRV job.
 [workspace]
 
 [dependencies]
-sussurrante-whisper = { path = "../rust", default-features = false }
+sussurrante-whisper = { version = "0.1.0", default-features = false }
 laravel-rust = { version = "0.5.0", default-features = false, features = ["ai"] }
 base64 = "0.22"
 futures-util = "0.3"

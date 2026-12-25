@@ -2,7 +2,7 @@
 
 Local Whisper transcription for the AI SDK of [`laravel-rust`](https://crates.io/crates/laravel-rust) (its `ai` feature), over the [Rust language package](https://github.com/sussurrante/whisper/blob/main/rust/README.md). The Native core runs inside your application's process: no service, no HTTP call, no API key, and nothing leaves the machine.
 
-**Status: not released yet.** The crate is not published, its name (`sussurrante-whisper-laravel-rust`) is provisional, and its version is `0.x` on its own until `laravel-rust` is 1.0 or documents an extension point. It needs Rust 1.99 and edition 2024, the floor of `laravel-rust` 0.5.0.
+**Status: 0.1.0 on crates.io.** The version is `0.x` on its own until `laravel-rust` is 1.0 or documents an extension point. It needs Rust 1.99 and edition 2024, the floor of `laravel-rust` 0.5.0.
 
 ## Why a helper and not a provider
 
@@ -19,7 +19,7 @@ When `laravel-rust` exposes the trait, this becomes a provider and the helper go
 ```toml
 [dependencies]
 laravel-rust = { version = "0.5", default-features = false, features = ["ai"] }
-sussurrante-whisper-laravel-rust = "0.0"   # not published yet: use a path or git dependency
+sussurrante-whisper-laravel-rust = "0.1"
 ```
 
 ```rust
